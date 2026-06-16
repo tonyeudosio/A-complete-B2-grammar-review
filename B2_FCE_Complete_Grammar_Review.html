@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 / FCE — Complete Grammar Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1a2e4a;
+    --blue:    #2563a8;
+    --sky:     #d6e8f7;
+    --accent:  #c8813a;
+    --green:   #2a7a4b;
+    --green-bg:#e8f5ee;
+    --yellow:  #fffaed;
+    --yellow-b:#f5e6b8;
+    --cream:   #faf8f4;
+    --paper:   #f4f1ec;
+    --ink:     #1c1c1c;
+    --mid:     #555;
+    --light:   #e8e4dc;
+    --shadow:  rgba(26,46,74,.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--paper); color: var(--ink); }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; flex-wrap: wrap; gap: .3rem;
+    padding: .5rem .8rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  nav a {
+    color: rgba(255,255,255,.75); font-size: .75rem;
+    text-decoration: none; padding: .25rem .55rem;
+    border-radius: 4px; transition: background .2s, color .2s;
+    font-family: 'Source Serif 4', serif;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--accent); color: #fff; }
+
+  /* HEADER */
+  header {
+    background: var(--navy); padding: 2.2rem 2rem 1.6rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(255,255,255,.025) 28px,rgba(255,255,255,.025) 29px);
+  }
+  header h1 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,4vw,2.4rem); color:#fff; position:relative; }
+  header p  { font-size:.9rem; color:rgba(255,255,255,.6); font-style:italic; margin-top:.4rem; position:relative; }
+  .accent-bar { width:60px;height:3px;background:var(--accent);margin:.9rem auto 0;border-radius:2px;position:relative; }
+
+  /* LAYOUT */
+  .container { max-width:900px; margin:0 auto; padding:1.8rem 1.2rem 4rem; }
+
+  /* GLOBAL CONTROLS */
+  .controls { display:flex; justify-content:flex-end; gap:.7rem; margin-bottom:1.4rem; flex-wrap:wrap; }
+  .ctrl-btn {
+    font-family:'Source Serif 4',serif; font-size:.85rem; padding:.4rem .9rem;
+    border-radius:5px; border:1.5px solid var(--navy);
+    background:var(--navy); color:#fff; cursor:pointer; transition:opacity .2s;
+  }
+  .ctrl-btn:hover { opacity:.82; }
+  .ctrl-btn.outline { background:transparent; color:var(--navy); }
+
+  /* SECTION */
+  .section { background:var(--cream); border-radius:10px; box-shadow:0 2px 16px var(--shadow); margin-bottom:2.2rem; overflow:hidden; }
+  .section-header {
+    background:var(--navy); color:#fff; padding:.8rem 1.4rem;
+    font-family:'Playfair Display',serif; font-size:1.1rem; letter-spacing:.03em;
+    display:flex; align-items:center; gap:.7rem;
+  }
+  .section-header .tag {
+    background:var(--accent); color:#fff;
+    font-family:'Source Serif 4',serif; font-size:.68rem; font-weight:600;
+    letter-spacing:.08em; text-transform:uppercase;
+    padding:.12rem .5rem; border-radius:3px;
+  }
+  .section-body { padding:1.3rem 1.5rem; }
+
+  /* TABLES */
+  .ref-table { width:100%; border-collapse:collapse; font-size:.88rem; margin:.8rem 0; }
+  .ref-table th { background:var(--navy); color:#fff; padding:.5rem .75rem; text-align:left; font-family:'Playfair Display',serif; }
+  .ref-table td { padding:.45rem .75rem; border-bottom:1px solid var(--light); vertical-align:top; }
+  .ref-table tr:last-child td { border-bottom:none; }
+  .ref-table tr:nth-child(odd)  td { background:var(--sky); }
+  .ref-table tr:nth-child(even) td { background:var(--cream); }
+  .ref-table .c1 { font-weight:600; color:var(--navy); width:22%; }
+  .ref-table .c2 { width:78%; }
+  .ref-table .c3 { font-style:italic; color:var(--blue); font-weight:600; }
+
+  /* IP BOXES */
+  .ip-box { border-radius:8px; padding:.9rem 1.1rem; margin:.7rem 0; border-left:4px solid var(--blue); }
+  .ip-box.imp { background:var(--sky); border-color:var(--blue); }
+  .ip-box.per { background:var(--green-bg); border-color:var(--green); }
+  .ip-box .lbl { font-family:'Playfair Display',serif; font-size:.82rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:.35rem; }
+  .ip-box.imp .lbl { color:var(--blue); }
+  .ip-box.per .lbl { color:var(--green); }
+  .ip-box .formula { font-weight:600; color:var(--navy); font-size:.88rem; margin-bottom:.3rem; }
+  .ip-box .eg { font-style:italic; font-size:.88rem; }
+  .ip-box .note { font-size:.8rem; color:var(--mid); margin-top:.28rem; }
+
+  .warn { background:var(--yellow); border:1.5px solid var(--yellow-b); border-radius:7px; padding:.75rem 1rem; margin:.8rem 0; font-size:.88rem; }
+  .warn strong { color:var(--accent); }
+
+  .pv-box { background:var(--sky); border-radius:7px; padding:.7rem 1rem; margin-bottom:1.1rem; font-style:italic; font-size:.88rem; color:var(--navy); text-align:center; font-weight:600; }
+
+  ul.blist { list-style:none; padding:0; margin:.4rem 0; }
+  ul.blist li { padding:.28rem 0 .28rem 1.2rem; position:relative; font-size:.9rem; }
+  ul.blist li::before { content:'▸'; position:absolute; left:0; color:var(--blue); font-size:.82rem; }
+  ul.blist em { font-style:italic; color:var(--blue); font-weight:600; }
+
+  h3 { font-family:'Playfair Display',serif; color:var(--blue); font-size:1rem; margin:1.1rem 0 .4rem; }
+  p.desc { font-size:.9rem; color:var(--mid); margin-bottom:.65rem; line-height:1.6; }
+
+  /* EXERCISES */
+  .ex-list { list-style:none; padding:0; }
+  .ex-item { margin-bottom:1rem; }
+  .ex-prompt { font-size:.92rem; line-height:1.65; margin-bottom:.35rem; display:flex; gap:.55rem; }
+  .ex-num { font-family:'Playfair Display',serif; color:var(--accent); font-size:.98rem; font-weight:700; min-width:1.35rem; padding-top:.05rem; }
+
+  /* Answer row */
+  .answer-row { display:flex; align-items:stretch; gap:0; border-radius:7px; overflow:hidden; border:1.5px solid var(--light); margin-left:1.9rem; }
+  .check-cell { background:var(--yellow); padding:.38rem .65rem; display:flex; align-items:center; justify-content:center; border-right:1.5px solid var(--light); min-width:40px; }
+  .check-cell input[type="checkbox"] { width:17px; height:17px; accent-color:var(--green); cursor:pointer; }
+  .answer-cell { background:#fff; flex:1; padding:.38rem .75rem; display:flex; align-items:center; gap:.45rem; font-size:.88rem; flex-wrap:wrap; }
+  .alabel { color:#bbb; font-weight:600; font-size:.76rem; white-space:nowrap; }
+  .answer-text { color:var(--blue); font-weight:700; font-style:italic; filter:blur(5px); user-select:none; transition:filter .35s ease; cursor:pointer; }
+  .answer-text.revealed { filter:none; cursor:default; }
+  .anote { color:#aaa; font-size:.76rem; font-style:italic; }
+  .reveal-btn { background:none; border:1.5px solid var(--blue); color:var(--blue); font-family:'Source Serif 4',serif; font-size:.76rem; padding:.12rem .5rem; border-radius:4px; cursor:pointer; white-space:nowrap; transition:background .2s,color .2s; margin-left:auto; }
+  .reveal-btn:hover { background:var(--blue); color:#fff; }
+  .reveal-btn.hidden { display:none; }
+
+  /* double answers */
+  .double-ans { margin-left:1.9rem; }
+  .double-ans .answer-row { margin-left:0; margin-bottom:.35rem; }
+  .atype { font-size:.75rem; font-weight:700; color:var(--mid); letter-spacing:.05em; text-transform:uppercase; min-width:86px; }
+
+  /* keyword transform style */
+  .kw-item { margin-bottom:1rem; }
+  .kw-prompt { font-size:.9rem; margin-bottom:.2rem; line-height:1.6; }
+  .kw-key { display:inline-block; background:var(--navy); color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.07em; padding:.1rem .38rem; border-radius:3px; margin:0 .25rem; font-family:'Source Serif 4',serif; }
+
+  footer { text-align:center; padding:1.1rem; font-size:.8rem; color:#aaa; font-style:italic; border-top:1px solid var(--light); margin-top:1rem; }
+
+  @media(max-width:600px){
+    .section-body { padding:1rem .8rem; }
+    .ref-table { font-size:.78rem; }
+    .ref-table th,.ref-table td { padding:.38rem .45rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>B2 / FCE — Complete Grammar Review</h1>
+  <p>Tenses · Prepositions · Phrasal Verbs · Key Structures · Passive Voice · Collocations</p>
+  <div class="accent-bar"></div>
+</header>
+
+<nav>
+  <a href="#ref">📖 Reference</a>
+  <a href="#ex1">Ex 1 Tenses</a>
+  <a href="#ex2">Ex 2 Prepositions</a>
+  <a href="#ex3">Ex 3 Phrasal Verbs</a>
+  <a href="#ex4">Ex 4 Wish/Rather/Better</a>
+  <a href="#ex5">Ex 5 Used to</a>
+  <a href="#ex6">Ex 6 Concession</a>
+  <a href="#ex7">Ex 7 Passive</a>
+  <a href="#ex8">Ex 8 Collocations</a>
+  <a href="#ex9">Ex 9 FCE Part 4</a>
+</nav>
+
+<div class="container">
+
+  <div class="controls">
+    <button class="ctrl-btn outline" onclick="revealAll(false)">🙈 Hide all answers</button>
+    <button class="ctrl-btn" onclick="revealAll(true)">👁 Reveal all answers</button>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PART A — REFERENCE
+  ══════════════════════════════════ -->
+
+  <div class="section" id="ref">
+    <div class="section-header"><span class="tag">Part A</span>Grammar Reference</div>
+    <div class="section-body">
+
+      <h3>1. Verb Tenses</h3>
+      <table class="ref-table">
+        <thead><tr><th class="c1">Tense</th><th>Use + Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">Simple Present</td><td>Habits, facts, schedules → <em>I study every day.</em></td></tr>
+          <tr><td class="c1">Present Continuous</td><td>Actions now / future arrangements → <em>She is leaving tomorrow.</em></td></tr>
+          <tr><td class="c1">Present Perfect Simple</td><td>Past action with present result → <em>I have lost my keys.</em></td></tr>
+          <tr><td class="c1">Present Perfect Continuous</td><td>Duration up to now → <em>They have been waiting for an hour.</em></td></tr>
+          <tr><td class="c1">Simple Past</td><td>Completed past actions → <em>We went to Rome last year.</em></td></tr>
+          <tr><td class="c1">Past Continuous</td><td>Action in progress at a past moment → <em>It was raining when I arrived.</em></td></tr>
+          <tr><td class="c1">Past Perfect</td><td>Earlier of two past events → <em>She had already eaten when we arrived.</em></td></tr>
+          <tr><td class="c1">Past Perfect Continuous</td><td>Duration before another past event → <em>He had been driving for hours.</em></td></tr>
+          <tr><td class="c1">Future Simple (will)</td><td>Predictions, spontaneous decisions → <em>I will help you.</em></td></tr>
+          <tr><td class="c1">be going to</td><td>Plans, evidence-based predictions → <em>It's going to rain.</em></td></tr>
+          <tr><td class="c1">Future Continuous</td><td>Action in progress at a future moment → <em>This time next week I'll be flying.</em></td></tr>
+          <tr><td class="c1">Future Perfect</td><td>Completion before a future point → <em>By Friday she will have finished.</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2a. Prepositions of Time</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:15%">Prep.</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">at</td><td>at 6 o'clock / at night / at Christmas / at the weekend</td></tr>
+          <tr><td class="c1">on</td><td>on Monday / on 3rd May / on my birthday / on time</td></tr>
+          <tr><td class="c1">in</td><td>in the morning / in 2024 / in January / in the future / in time</td></tr>
+          <tr><td class="c1">by</td><td>by Friday (= not later than Friday)</td></tr>
+          <tr><td class="c1">until / till</td><td>until midnight (duration up to a point)</td></tr>
+          <tr><td class="c1">since / for</td><td>since 2020 / for three years (with perfect tenses)</td></tr>
+          <tr><td class="c1">up to</td><td>from one point to another; up to you; He has read up to page 60</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2b. Prepositional Phrases & Collocations</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:28%">Phrase</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">interested IN</td><td><em>She is interested in art.</em></td></tr>
+          <tr><td class="c1">good AT / bad AT</td><td><em>He is good at maths.</em></td></tr>
+          <tr><td class="c1">afraid / scared OF</td><td><em>The child is afraid of dogs.</em></td></tr>
+          <tr><td class="c1">responsible FOR</td><td><em>Who is responsible for this?</em></td></tr>
+          <tr><td class="c1">dependent ON</td><td><em>Success depends on preparation.</em></td></tr>
+          <tr><td class="c1">married TO</td><td><em>She is married to a doctor.</em></td></tr>
+          <tr><td class="c1">result IN</td><td><em>Careless driving can result in accidents.</em></td></tr>
+          <tr><td class="c1">consist OF</td><td><em>The team consists of twelve players.</em></td></tr>
+          <tr><td class="c1">congratulate ON</td><td><em>I congratulate you on your success.</em></td></tr>
+          <tr><td class="c1">apologise TO s.o. FOR s.t.</td><td><em>He apologised to her for being late.</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. Key Phrasal Verbs for FCE</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:28%">Phrasal Verb</th><th>Meaning + Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">bring up</td><td>raise a child / mention a topic → <em>She was brought up by her grandparents.</em></td></tr>
+          <tr><td class="c1">carry on / keep on</td><td>continue → <em>Carry on with your work.</em></td></tr>
+          <tr><td class="c1">come across</td><td>find by chance → <em>I came across an old photo.</em></td></tr>
+          <tr><td class="c1">deal with</td><td>handle / manage → <em>How do you deal with stress?</em></td></tr>
+          <tr><td class="c1">fall out (with)</td><td>have an argument → <em>She fell out with her best friend.</em></td></tr>
+          <tr><td class="c1">find out</td><td>discover information → <em>Did you find out the truth?</em></td></tr>
+          <tr><td class="c1">get on (with)</td><td>have a good relationship → <em>He gets on well with everyone.</em></td></tr>
+          <tr><td class="c1">give up</td><td>stop doing something → <em>He gave up smoking last year.</em></td></tr>
+          <tr><td class="c1">grow up</td><td>become an adult → <em>Where did you grow up?</em></td></tr>
+          <tr><td class="c1">look after</td><td>take care of → <em>Can you look after my cat?</em></td></tr>
+          <tr><td class="c1">look forward to (+ing)</td><td>be excited about a future event → <em>I'm looking forward to seeing you.</em></td></tr>
+          <tr><td class="c1">look into</td><td>investigate → <em>The police looked into the matter.</em></td></tr>
+          <tr><td class="c1">make up</td><td>invent / reconcile → <em>He made up a story. / They made up after the argument.</em></td></tr>
+          <tr><td class="c1">put off</td><td>postpone → <em>Don't put off until tomorrow what you can do today.</em></td></tr>
+          <tr><td class="c1">put up with</td><td>tolerate → <em>I can't put up with this noise.</em></td></tr>
+          <tr><td class="c1">run out of</td><td>have no more of → <em>We've run out of milk.</em></td></tr>
+          <tr><td class="c1">set up</td><td>establish / start → <em>They set up a new business.</em></td></tr>
+          <tr><td class="c1">take up</td><td>start a hobby / occupy space → <em>She took up yoga last year.</em></td></tr>
+          <tr><td class="c1">turn down</td><td>reject / reduce volume → <em>He turned down the job offer.</em></td></tr>
+          <tr><td class="c1">work out</td><td>exercise / find a solution → <em>They worked out the problem eventually.</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4a. Had Better / Would Rather</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:40%">Structure</th><th>Use + Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">had better + inf. (without to)</td><td>Strong advice / warning → <em>You had better see a doctor. / You'd better not be late.</em></td></tr>
+          <tr><td class="c1">would rather + inf. (without to)</td><td>Preference → <em>I'd rather stay at home. / She'd rather not go.</em></td></tr>
+          <tr><td class="c1">would rather + subject + past simple</td><td>Preference about another person → <em>I'd rather you didn't smoke here.</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4b. Wish / If Only</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:36%">Structure</th><th>Use + Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">wish + past simple</td><td>Wish about the present (unreal) → <em>I wish I knew the answer.</em></td></tr>
+          <tr><td class="c1">wish + past perfect</td><td>Regret about the past → <em>I wish I had studied harder.</em></td></tr>
+          <tr><td class="c1">wish + would + inf.</td><td>Wish for change in behaviour → <em>I wish you would listen!</em></td></tr>
+          <tr><td class="c1">if only</td><td>Stronger form of wish → <em>If only I had more time!</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4c. Used to / Be Used to / Get Used to</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:36%">Structure</th><th>Use + Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">used to + infinitive</td><td>Past habit or state (no longer true) → <em>We used to live in Madrid.</em></td></tr>
+          <tr><td class="c1">be used to + noun / -ing</td><td>Accustomed to something (present state) → <em>She is used to working late.</em></td></tr>
+          <tr><td class="c1">get used to + noun / -ing</td><td>Becoming accustomed (process) → <em>He is getting used to the cold weather.</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4d. Concession: Despite / Although / However / In Spite of</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:36%">Linker</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">despite / in spite of + noun/-ing</td><td><em>Despite the rain, we went out. / In spite of feeling tired, she continued.</em></td></tr>
+          <tr><td class="c1">although / even though + clause</td><td><em>Although it was raining, we went out.</em></td></tr>
+          <tr><td class="c1">though (informal)</td><td><em>Though it was late, they kept talking. / It was late, though.</em></td></tr>
+          <tr><td class="c1">however</td><td><em>The task was difficult. However, she completed it.</em> (begins new sentence)</td></tr>
+          <tr><td class="c1">nevertheless / nonetheless</td><td>Stronger contrast: <em>He was warned. Nevertheless, he continued.</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4e. Passive Voice — Personal & Impersonal</h3>
+      <div class="ip-box imp">
+        <div class="lbl">Impersonal Passive</div>
+        <div class="formula">It + passive verb + that + clause</div>
+        <div class="eg">It is said that he is honest. &nbsp;/&nbsp; It was believed that she had left.</div>
+        <div class="note">👉 'It' is a dummy subject. The real info is in the that-clause.</div>
+      </div>
+      <div class="ip-box per">
+        <div class="lbl">Personal Passive</div>
+        <div class="formula">Subject + passive verb + to + infinitive</div>
+        <div class="eg">He is thought to be honest. &nbsp;/&nbsp; She was believed to have left.</div>
+        <div class="note">👉 Use <strong>to + have + past participle</strong> when the action happened earlier.</div>
+      </div>
+      <table class="ref-table" style="margin-top:.7rem">
+        <thead><tr><th style="width:32%">Active</th><th style="width:34%">Personal Passive</th><th>Impersonal Passive</th></tr></thead>
+        <tbody>
+          <tr><td>People think he is honest.</td><td class="c3">He is thought to be honest.</td><td><em>It is thought that he is honest.</em></td></tr>
+          <tr><td>They believed she had left.</td><td class="c3">She was believed to have left.</td><td><em>It was believed that she had left.</em></td></tr>
+          <tr><td>People expect prices to rise.</td><td class="c3">Prices are expected to rise.</td><td><em>It is expected that prices will rise.</em></td></tr>
+        </tbody>
+      </table>
+      <div class="warn" style="margin-top:.7rem">⚠️ <strong>Key point:</strong> When the that-clause event happened <em>before</em> the reporting verb, use <strong>to have + past participle</strong>: <em>She is said to have won three Oscars.</em></div>
+
+      <h3>4f. Collocations — Common FCE Combinations</h3>
+      <table class="ref-table">
+        <thead><tr><th style="width:36%">Verb + Noun</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td class="c1">make</td><td>make a decision / mistake / effort / progress / suggestion / friends</td></tr>
+          <tr><td class="c1">do</td><td>do homework / exercise / damage / research / business</td></tr>
+          <tr><td class="c1">have</td><td>have a shower / a rest / a look / fun / difficulty / a go</td></tr>
+          <tr><td class="c1">take</td><td>take part / a photo / a break / advantage of / place / care of</td></tr>
+          <tr><td class="c1">get</td><td>get bored / married / lost / dressed / better / worse / rid of</td></tr>
+          <tr><td class="c1">pay</td><td>pay attention / a compliment / a visit / a fine</td></tr>
+          <tr><td class="c1">give</td><td>give advice / a talk / permission / way / up</td></tr>
+          <tr><td class="c1">break</td><td>break the law / a record / the news / a habit</td></tr>
+          <tr><td class="c1">keep</td><td>keep a secret / in touch / a promise / an eye on</td></tr>
+          <tr><td class="c1">catch</td><td>catch a cold / fire / a bus / someone's attention</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PART B — EXERCISES
+  ══════════════════════════════════ -->
+
+  <div class="section" style="background:transparent;box-shadow:none;border-radius:0">
+    <div style="padding:.4rem 0 1rem">
+      <p class="desc" style="font-size:.95rem;"><strong>Instructions:</strong> Complete each sentence, then click <strong>Show</strong> (or tap the blurred text) to reveal the answer. Tick ☑ if your answer is correct.</p>
+    </div>
+  </div>
+
+  <!-- EX 1 — TENSES -->
+  <div class="section" id="ex1">
+    <div class="section-header"><span class="tag">Exercise 1</span>Tenses</div>
+    <div class="section-body">
+      <p class="desc">Put the verb in brackets into the correct tense.</p>
+      <ul class="ex-list" id="list-ex1"></ul>
+    </div>
+  </div>
+
+  <!-- EX 2 — PREPOSITIONS -->
+  <div class="section" id="ex2">
+    <div class="section-header"><span class="tag">Exercise 2</span>Prepositions</div>
+    <div class="section-body">
+      <p class="desc">Fill in the correct preposition: <em>in / on / at / for / since / by / of / to / with / about</em>.</p>
+      <ul class="ex-list" id="list-ex2"></ul>
+    </div>
+  </div>
+
+  <!-- EX 3 — PHRASAL VERBS -->
+  <div class="section" id="ex3">
+    <div class="section-header"><span class="tag">Exercise 3</span>Phrasal Verbs</div>
+    <div class="section-body">
+      <p class="desc">Replace the underlined words with the correct phrasal verb from the box, in the right form.</p>
+      <div class="pv-box">bring up · put off · run out of · look after · find out · give up · fall out · look forward to · come across · put up with</div>
+      <ul class="ex-list" id="list-ex3"></ul>
+    </div>
+  </div>
+
+  <!-- EX 4 — WISH / RATHER / BETTER -->
+  <div class="section" id="ex4">
+    <div class="section-header"><span class="tag">Exercise 4</span>Wish / If Only / Had Better / Would Rather</div>
+    <div class="section-body">
+      <p class="desc">Complete the sentences using an appropriate structure.</p>
+      <ul class="ex-list" id="list-ex4"></ul>
+    </div>
+  </div>
+
+  <!-- EX 5 — USED TO -->
+  <div class="section" id="ex5">
+    <div class="section-header"><span class="tag">Exercise 5</span>Used to / Be Used to / Get Used to</div>
+    <div class="section-body">
+      <p class="desc">Choose the correct option and complete each sentence.</p>
+      <ul class="ex-list" id="list-ex5"></ul>
+    </div>
+  </div>
+
+  <!-- EX 6 — CONCESSION -->
+  <div class="section" id="ex6">
+    <div class="section-header"><span class="tag">Exercise 6</span>Despite / Although / However / In Spite of</div>
+    <div class="section-body">
+      <p class="desc">Join or rewrite the sentences using the word in brackets.</p>
+      <ul class="ex-list" id="list-ex6"></ul>
+    </div>
+  </div>
+
+  <!-- EX 7 — PASSIVE -->
+  <div class="section" id="ex7">
+    <div class="section-header"><span class="tag">Exercise 7</span>Personal & Impersonal Passive</div>
+    <div class="section-body">
+      <p class="desc">Rewrite each sentence <strong>twice</strong>: (a) personal passive and (b) impersonal passive.</p>
+      <ul class="ex-list" id="list-ex7"></ul>
+    </div>
+  </div>
+
+  <!-- EX 8 — COLLOCATIONS -->
+  <div class="section" id="ex8">
+    <div class="section-header"><span class="tag">Exercise 8</span>Collocations</div>
+    <div class="section-body">
+      <p class="desc">Choose the correct verb: <em>make / do / have / take / give / get / keep / break / pay / catch</em>.</p>
+      <ul class="ex-list" id="list-ex8"></ul>
+    </div>
+  </div>
+
+  <!-- EX 9 — FCE PART 4 -->
+  <div class="section" id="ex9">
+    <div class="section-header"><span class="tag">Exercise 9</span>FCE Use of English — Part 4 Style</div>
+    <div class="section-body">
+      <p class="desc">Complete the second sentence so that it has a similar meaning to the first. Use <strong>2–5 words</strong> including the word given. <strong>Do NOT change the word given.</strong></p>
+      <ul class="ex-list" id="list-ex9"></ul>
+    </div>
+  </div>
+
+  <footer>☐ Tick when correct &nbsp;|&nbsp; Click blurred text to reveal &nbsp;|&nbsp; Good luck! 😊</footer>
+</div>
+
+<script>
+// ── EXERCISE DATA ─────────────────────────────────────────────────────────
+
+const ex1 = [
+  { q:"By the time the film started, we ____________ (already / find) our seats.", a:"had already found" },
+  { q:"She ____________ (study) medicine for three years when she decided to change courses.", a:"had been studying" },
+  { q:"Look at those dark clouds – it ____________ (rain) soon.", a:"is going to rain" },
+  { q:"I ____________ (not / see) that film yet. Is it good?", a:"haven't seen" },
+  { q:"When I arrived at the party, most guests ____________ (already / leave).", a:"had already left" },
+  { q:"He ____________ (work) at the bank since he graduated.", a:"has been working" },
+  { q:"While she ____________ (read), someone knocked at the door.", a:"was reading" },
+  { q:"By next June, they ____________ (build) the new hospital.", a:"will have built" },
+  { q:"I ____________ (wait) for two hours before the doctor finally saw me.", a:"had been waiting" },
+  { q:"We ____________ (visit) Paris last summer and ____________ (fall) in love with it.", a:"visited … fell" },
+];
+
+const ex2 = [
+  { q:"She has been interested ________ photography since she was a teenager.", a:"in" },
+  { q:"The meeting is ________ Monday at nine o'clock.", a:"on" },
+  { q:"He apologised ________ the manager ________ arriving late.", a:"to … for" },
+  { q:"I haven't seen her ________ last Christmas.", a:"since" },
+  { q:"Are you afraid ________ flying?", a:"of" },
+  { q:"The report must be ready ________ Friday.", a:"by" },
+  { q:"They have been married ________ each other ________ twenty years.", a:"to … for" },
+  { q:"Who is responsible ________ the accident?", a:"for" },
+  { q:"I'm not very good ________ maths.", a:"at" },
+  { q:"The team consists ________ eleven players.", a:"of" },
+];
+
+const ex3 = [
+  { q:"I can no longer <u>tolerate</u> this noise.", a:"put up with" },
+  { q:"She <u>discovered</u> the truth <u>by accident</u>.", a:"came across" },
+  { q:"Don't <u>postpone</u> your decisions – act now!", a:"put off" },
+  { q:"He <u>stopped</u> smoking two years ago.", a:"gave up" },
+  { q:"I <u>found</u> an old letter while I was cleaning the attic.", a:"came across", note:"also acceptable" },
+  { q:"She <u>had an argument</u> with her flatmate last week.", a:"fell out" },
+  { q:"Can you <u>take care of</u> my dog while I'm away?", a:"look after" },
+  { q:"They are <u>excited about</u> seeing the new exhibition.", a:"looking forward to" },
+  { q:"We have <u>no more</u> coffee.", a:"run out of" },
+  { q:"He <u>mentioned</u> the topic at the meeting.", a:"brought up" },
+];
+
+const ex4 = [
+  { q:"I regret not studying harder at school. → I wish I …", a:"had studied harder (at school)" },
+  { q:"She doesn't want to go to the party. → She would rather …", a:"not go to the party" },
+  { q:"It's very cold outside. Wear a coat. → You had better …", a:"wear a coat" },
+  { q:"My brother never tidies his room. I want him to change. → I wish my brother …", a:"would tidy his room" },
+  { q:"He doesn't know how to drive. He regrets it. → If only he …", a:"could drive / knew how to drive" },
+  { q:"I prefer that you not call me after ten. → I would rather you …", a:"didn't call me after ten" },
+  { q:"You will be late if you don't hurry. → You had better …", a:"hurry up / not be late" },
+  { q:"They wish they were on a tropical island now. → If only they …", a:"were on a tropical island" },
+];
+
+const ex5 = [
+  { q:"When she was a child, she ____________ (play / used to play / is used to playing) in the garden all day.", a:"used to play", note:"past habit, no longer true" },
+  { q:"It was hard at first, but she ____________ (got used to / used to / was used to) living alone.", a:"got used to", note:"process of adapting" },
+  { q:"He ____________ (is used to / used to / gets used to) driving on the left – he's been in the UK for years.", a:"is used to", note:"now accustomed" },
+  { q:"They ____________ (used to / are used to / got used to) have a big dog, but it died last year.", a:"used to", note:"past state, no longer true" },
+  { q:"She's slowly ____________ (getting used to / used to / being used to) her new routine.", a:"getting used to", note:"in the process of adapting" },
+  { q:"I ____________ (used to / am used to / got used to) walk to school when I was young.", a:"used to", note:"past habit" },
+];
+
+const ex6 = [
+  { q:"It was raining heavily. We went for a walk. (despite)", a:"Despite the heavy rain, we went for a walk." },
+  { q:"She was exhausted. She continued working. (in spite of)", a:"In spite of being exhausted, she continued working." },
+  { q:"He studied very hard. He didn't pass the exam. (although)", a:"Although he studied very hard, he didn't pass the exam." },
+  { q:"The hotel was expensive. The rooms were not comfortable. (however)", a:"The hotel was expensive. However, the rooms were not comfortable." },
+  { q:"He had no experience. He got the job. (even though)", a:"Even though he had no experience, he got the job." },
+  { q:"She was nervous. She gave an excellent presentation. (despite)", a:"Despite being nervous, she gave an excellent presentation." },
+];
+
+const ex7 = [
+  { q:"People say that the president is considering new measures.",
+    per:"The president is said to be considering new measures.",
+    imp:"It is said that the president is considering new measures." },
+  { q:"Experts believe that the economy will improve next year.",
+    per:"The economy is believed to improve next year.",
+    imp:"It is believed that the economy will improve next year." },
+  { q:"They reported that the earthquake caused serious damage.",
+    per:"The earthquake was reported to have caused serious damage.",
+    imp:"It was reported that the earthquake caused serious damage." },
+  { q:"People think that he stole the painting.",
+    per:"He is thought to have stolen the painting.",
+    imp:"It is thought that he stole the painting." },
+  { q:"They claim that the company has made record profits.",
+    per:"The company is claimed to have made record profits.",
+    imp:"It is claimed that the company has made record profits." },
+];
+
+const ex8 = [
+  { q:"He ________ a great effort to learn the language.", a:"made" },
+  { q:"Don't ________ a mistake in the final part of the exam.", a:"make" },
+  { q:"Could you ________ a look at my essay and give me some feedback?", a:"have" },
+  { q:"She ________ part in a charity race last month.", a:"took" },
+  { q:"I ________ a terrible cold last winter.", a:"caught" },
+  { q:"You should ________ attention to the instructions.", a:"pay" },
+  { q:"He ________ a habit of arriving early everywhere.", a:"kept" },
+  { q:"They ________ a record in the 100-metre race.", a:"broke" },
+  { q:"Please ________ in touch after your trip.", a:"keep" },
+  { q:"She ________ permission to leave the room.", a:"gave" },
+];
+
+const ex9 = [
+  { q:'It was a mistake not to bring an umbrella.', key:'WISH',  a:'I wish I had brought an umbrella.' },
+  { q:'I prefer to travel by train rather than by plane.', key:'RATHER', a:"I would rather travel by train than by plane." },
+  { q:'Although it was cold, she went swimming.', key:'DESPITE', a:"Despite the cold / Despite it being cold, she went swimming." },
+  { q:'People believe that he is the best candidate.', key:'BELIEVED', a:"He is believed to be the best candidate. / It is believed that he is the best candidate." },
+  { q:'It is not a good idea for you to stay up late.', key:'BETTER', a:"You had better not stay up late." },
+  { q:'She is becoming accustomed to getting up early.', key:'USED', a:"She is getting used to getting up early." },
+  { q:'My advice is that you take more exercise.', key:'BETTER', a:"You had better take more exercise." },
+  { q:'He had a habit of reading the newspaper every morning (but he no longer does).', key:'USED', a:"He used to read the newspaper every morning." },
+  { q:'She continued working even though she was exhausted.', key:'SPITE', a:"She continued working in spite of being exhausted." },
+  { q:'I would prefer you not to tell her the news yet.', key:'RATHER', a:"I would rather you didn't tell her the news yet." },
+];
+
+// ── RENDER HELPERS ────────────────────────────────────────────────────────
+
+let uid = 0;
+const newId = () => 'a' + (++uid);
+
+function makeSimpleItem(num, prompt, answer, note) {
+  const id = newId();
+  const li = document.createElement('li');
+  li.className = 'ex-item';
+  li.innerHTML = `
+    <div class="ex-prompt"><span class="ex-num">${num}.</span><span>${prompt}</span></div>
+    <div class="answer-row">
+      <div class="check-cell"><input type="checkbox" title="Tick if correct"></div>
+      <div class="answer-cell">
+        <span class="alabel">Answer:</span>
+        <span class="answer-text" id="${id}" onclick="revealOne('${id}')">${answer}</span>
+        ${note ? `<span class="anote">(${note})</span>` : ''}
+        <button class="reveal-btn" id="btn-${id}" onclick="revealOne('${id}')">Show</button>
+      </div>
+    </div>`;
+  return li;
+}
+
+function makeDoubleItem(num, prompt, personal, impersonal) {
+  const id1 = newId(), id2 = newId();
+  const li = document.createElement('li');
+  li.className = 'ex-item';
+  li.innerHTML = `
+    <div class="ex-prompt"><span class="ex-num">${num}.</span><span>${prompt}</span></div>
+    <div class="double-ans">
+      <div class="answer-row">
+        <div class="check-cell"><input type="checkbox" title="Tick if correct"></div>
+        <div class="answer-cell">
+          <span class="atype">Personal:</span>
+          <span class="answer-text" id="${id1}" onclick="revealOne('${id1}')">${personal}</span>
+          <button class="reveal-btn" id="btn-${id1}" onclick="revealOne('${id1}')">Show</button>
+        </div>
+      </div>
+      <div class="answer-row">
+        <div class="check-cell"><input type="checkbox" title="Tick if correct"></div>
+        <div class="answer-cell">
+          <span class="atype">Impersonal:</span>
+          <span class="answer-text" id="${id2}" onclick="revealOne('${id2}')">${impersonal}</span>
+          <button class="reveal-btn" id="btn-${id2}" onclick="revealOne('${id2}')">Show</button>
+        </div>
+      </div>
+    </div>`;
+  return li;
+}
+
+function makeKWItem(num, sentence, keyword, answer) {
+  const id = newId();
+  const li = document.createElement('li');
+  li.className = 'ex-item';
+  li.innerHTML = `
+    <div class="ex-prompt">
+      <span class="ex-num">${num}.</span>
+      <span>${sentence} <span class="kw-key">${keyword}</span></span>
+    </div>
+    <div class="answer-row">
+      <div class="check-cell"><input type="checkbox" title="Tick if correct"></div>
+      <div class="answer-cell">
+        <span class="alabel">Answer:</span>
+        <span class="answer-text" id="${id}" onclick="revealOne('${id}')">${answer}</span>
+        <button class="reveal-btn" id="btn-${id}" onclick="revealOne('${id}')">Show</button>
+      </div>
+    </div>`;
+  return li;
+}
+
+function populate(listId, data, type) {
+  const ul = document.getElementById(listId);
+  data.forEach((item, i) => {
+    let li;
+    if (type === 'double') {
+      li = makeDoubleItem(i+1, item.q, item.per, item.imp);
+    } else if (type === 'kw') {
+      li = makeKWItem(i+1, item.q, item.key, item.a);
+    } else {
+      li = makeSimpleItem(i+1, item.q, item.a, item.note||'');
+    }
+    ul.appendChild(li);
+  });
+}
+
+populate('list-ex1', ex1, 'simple');
+populate('list-ex2', ex2, 'simple');
+populate('list-ex3', ex3, 'simple');
+populate('list-ex4', ex4, 'simple');
+populate('list-ex5', ex5, 'simple');
+populate('list-ex6', ex6, 'simple');
+populate('list-ex7', ex7, 'double');
+populate('list-ex8', ex8, 'simple');
+populate('list-ex9', ex9, 'kw');
+
+// ── REVEAL ────────────────────────────────────────────────────────────────
+
+function revealOne(id) {
+  const span = document.getElementById(id);
+  const btn  = document.getElementById('btn-' + id);
+  if (span) span.classList.add('revealed');
+  if (btn)  btn.classList.add('hidden');
+}
+
+function revealAll(show) {
+  document.querySelectorAll('.answer-text').forEach(el =>
+    el.classList.toggle('revealed', show));
+  document.querySelectorAll('.reveal-btn').forEach(btn =>
+    btn.classList.toggle('hidden', show));
+}
+</script>
+</body>
+</html>
